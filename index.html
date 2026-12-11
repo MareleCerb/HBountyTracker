@@ -129,6 +129,10 @@ summary:hover{color:var(--bone)}
 .kfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:12px}
 .kfoot .hint{margin:0}
 .tos{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86rem}
+.tosbox{margin:0 0 18px}.tosbox .qhead{margin:0}
+.fnote{display:block;margin-top:6px;font-size:.8rem;color:var(--mist);max-width:42ch}
+.pmark{margin:8px 0;padding:6px 10px;border-left:3px solid var(--mist-dim);color:var(--mist-dim);font-size:.84rem}
+.pmark time{margin-right:10px}
 .tos th{text-align:left;font-weight:700;color:var(--bone-soft);padding:9px 14px 9px 0;vertical-align:top;width:30%;border-top:1px solid var(--ash-deep)}
 .tos td{color:var(--mist);padding:9px 0;vertical-align:top;border-top:1px solid var(--ash-deep)}
 
@@ -695,8 +699,8 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
       <label class="field range" for="pace"><span>Torn calls per minute <output id="paceOut" for="pace">60</output></span>
         <input id="pace" type="range" min="20" max="90" step="5" value="60"></label>
       <p class="hint">Torn allows 100 a minute across every tool and script you run. Leave room for the rest.</p>
-      <label class="check"><input type="checkbox" id="live" checked><span>Keep checking while this page is open</span></label>
-      <p class="hint">Okay targets at the top of High value and Easy fights get re-checked every 90 seconds. Other Okay targets get re-checked every 10 to 30 minutes, slower the longer they have been offline. Re-checks never use more than 25% of your pace. Hospital timers are never re-checked: the target gets one check when the timer ends, even in a background tab. Other re-checks pause while this tab is in the background. After 30 minutes with no click, key press, scroll or touch, every call stops until you resume.</p>
+      <label class="check"><input type="checkbox" id="live" checked><span>Live checks (only while this tab is showing)</span></label>
+      <p class="hint">Okay targets at the top of High value and Easy fights get re-checked every 90 seconds. Other Okay targets get re-checked every 10 to 30 minutes, slower the longer they have been offline. Re-checks never use more than 25% of your pace. Hospital timers are never re-checked: the target gets one check when the timer ends. Everything pauses while this tab is in the background: no calls and no sounds. After 20 minutes with no click, key press, scroll or touch, every call and every sound stops until you resume.</p>
     </div>
     <p class="qhead">Engine</p>
     <p class="hint dnote">Run each part of the engine on its own. The cost shows before you press.</p>
@@ -709,7 +713,6 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
       <div class="op"><button class="btn sm ghost" type="button" data-op="queue">Clear the check queue</button><span class="cost" data-cost="queue"></span><span class="what">Drops hand-picked checks that haven't run yet.</span></div>
       <div class="op"><button class="btn sm ghost" type="button" data-op="ff">Refetch fair fight</button><span class="cost" data-cost="ff"></span><span class="what">Forgets the saved estimates for your matches and asks FFScouter again.</span></div>
       <div class="op"><button class="btn sm ghost" type="button" data-op="freeze">Freeze all calls</button><span class="cost" data-cost="freeze"></span><span class="what">Nothing leaves your browser until you unfreeze. Calls wait in line.</span></div>
-      <div class="op"><label class="check opx"><input type="checkbox" id="noIdle"><span>Never stop for inactivity</span></label><span class="cost">remembered on this device</span><span class="what">Normally every call stops after 30 minutes with no click, key press, scroll or touch, once the first pass is done. Ticked, the tool keeps calling at your pace for as long as the tab is open, even if you walked away. Leave it off unless you're testing.</span></div>
       <div class="op"><button class="btn sm ghost" type="button" data-op="restart">Start over</button><span class="cost" data-cost="restart"></span><span class="what">All of the above in one go, with the limits from Find targets.</span></div>
     </div>
   </div>
@@ -743,6 +746,16 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
     <li>Don't use your FFScouter key as the Torn key. It's a Custom key that can't read the bounty board, so it won't work.</li>
     <li>Both keys stay in this browser and only ever go to Torn and FFScouter. The tool is open source, so you can read every line that touches them on <a href="https://github.com/MareleCerb/HBountyTracker" target="_blank" rel="noopener">GitHub</a>.</li>
   </ul>
+  <div class="tosbox">
+    <p class="qhead">How your key is used</p>
+    <table class="tos">
+      <tr><th scope="row">Data storage</th><td>Only in your browser, on this device. Nothing is stored on a server.</td></tr>
+      <tr><th scope="row">Data sharing</th><td>Nobody else. Your Torn key goes only to the Torn API. Your FFScouter key, if you add one, goes to FFScouter, which uses it as its own terms describe.</td></tr>
+      <tr><th scope="row">Purpose of use</th><td>Finding bounty targets and showing their live status, only while this tab is showing.</td></tr>
+      <tr><th scope="row">Key storage and sharing</th><td>Saved in this browser's local storage only if you tick "Remember on this device". Never sent to The Great Stag. Disconnect wipes it.</td></tr>
+      <tr><th scope="row">Key access level</th><td>Public Only.</td></tr>
+    </table>
+  </div>
   <div class="krow">
     <label class="field" for="tornKey"><span>Torn API key</span>
       <span class="keywrap">
@@ -752,6 +765,7 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
     </label>
     <label class="field" for="ffKey"><span>FFScouter key <em>optional</em></span>
       <input id="ffKey" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="The key you registered on FFScouter">
+      <span class="fnote">Optional. Sends your FFScouter key to ffscouter.com. FFScouter's own <a href="https://ffscouter.com" target="_blank" rel="noopener">terms</a> and <a href="https://ffscouter.com/privacy" target="_blank" rel="noopener">privacy policy</a> apply.</span>
     </label>
     <div class="kbtns">
       <button class="btn gold" id="connectBtn" type="button">Connect</button>
@@ -763,16 +777,6 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
     <button class="link hint" type="button" data-open="insp">Watch every API call live</button>
   </div>
   <p class="msg" id="keyMsg" role="alert"></p>
-  <details class="privacy">
-    <summary>How your key is used</summary>
-    <table class="tos">
-      <tr><th scope="row">Data storage</th><td>Only in your browser, on this device. Nothing is stored on a server.</td></tr>
-      <tr><th scope="row">Data sharing</th><td>Nobody. Your Torn key goes only to the Torn API. Your FFScouter key, if you add one, goes only to FFScouter, to fetch fair fight.</td></tr>
-      <tr><th scope="row">Purpose of use</th><td>Finding bounty targets and showing their live status.</td></tr>
-      <tr><th scope="row">Key storage and sharing</th><td>Saved in this browser's local storage only if you tick "Remember on this device". Never sent to The Great Stag. Disconnect wipes it.</td></tr>
-      <tr><th scope="row">Key access level</th><td>Public Only.</td></tr>
-    </table>
-  </details>
 </section>
 
 <section class="hunt" id="huntCard" aria-labelledby="huntTitle">
@@ -808,7 +812,7 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
 </section>
 
 <div class="idle" id="idleBox" role="status" hidden>
-  <p><b>Stopped: no activity for 30 minutes.</b> To keep your key inside Torn's rules, the tool stops every call when nobody is using it. Timers keep counting from the last check.</p>
+  <p><b>Stopped: no activity for 20 minutes.</b> Timers keep counting. Press Resume to carry on.</p>
   <button class="btn gold sm" id="idleResume" type="button">Resume</button>
 </div>
 
@@ -1029,6 +1033,10 @@ tr.detail>td{padding:0;border-bottom:1px solid var(--ash-deep)}
  * ------------------------------------------------------------------ */
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Focus gate (Torn rules): the tool works only while this tab is the one showing. Another tab in front, or the
+// window minimized, and nothing new goes out, no sound plays. Window focus is left out on purpose: a showing tab
+// keeps working when another window has focus. Adding it later is one line here.
+const isActive = () => document.visibilityState === 'visible';
 const nowS = () => Date.now() / 1000;
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1098,7 +1106,7 @@ const OKAY_ACTIVE = 10 * 60e3;    // any other Okay target, active in the last h
 const OKAY_AWAY = 20 * 60e3;      // offline for an hour or more
 const OKAY_GONE = 30 * 60e3;      // offline for a day or more
 const RECHECK_SHARE = 0.25;       // re-checks never use more than 25% of your pace in any minute
-const IDLE_STOP = 30 * 60e3;      // no click, key, scroll or touch for this long: every call stops
+const IDLE_STOP = 20 * 60e3;      // no click, key, scroll or touch for this long: every call and every sound stops
 const FRESH_HOLD = 5 * 60e3;      // "Fresh out of the hospital" keeps everyone for 5 minutes after they turn Fresh
 const BAND = 1.5;                 // High value and the first checks look this far on either side of your score
 const UNDO_MS = 60e3;             // a hit you said Yes to can be undone for this long
@@ -1239,13 +1247,16 @@ const Pacer = {
   },
   async takeSlot() {
     for (;;) {
-      while (S.frozen || Idle.stopped) await sleep(300);
+      Idle.check();
+      while (S.frozen || Idle.stopped || !isActive()) { await sleep(300); Idle.check(); }
       await this.ready();
+      // The tab may have gone to the background while this call waited for its slot.
+      if (!isActive() || Idle.stopped || S.frozen) continue;
       // A browser-wide lock makes the last check and the claim one step, across every tab.
       if (!S.demo && navigator.locks) {
         const won = await navigator.locks.request('hbt-pacer', () => {
           this.sync();
-          if (this.wait() > 0) return false;
+          if (!isActive() || this.wait() > 0) return false;
           this.claim();
           return true;
         });
@@ -1453,9 +1464,11 @@ async function tornTry(path, params, meta) {
 
 let ffLast = 0;
 async function ffs(path, params = {}, meta = {}) {
-  while (S.frozen || Idle.stopped) await sleep(300);
+  const ffGate = async () => { Idle.check(); while (S.frozen || Idle.stopped || !isActive()) { await sleep(300); Idle.check(); } };
+  await ffGate();
   const w = ffLast + 1000 - Date.now();
   if (w > 0) await sleep(w);
+  await ffGate();
   ffLast = Date.now();
   const u = new URL('https://ffscouter.com/api/v1/' + path);
   u.searchParams.set('key', S.ffKey);              // FFScouter only takes the key as a query param
@@ -2248,8 +2261,10 @@ async function pump() {
   try {
     for (;;) {
       if (S.phase !== 'hunting' && !S.priority.length) break;
+      while (!isActive() || Idle.stopped) { await sleep(300); if (S.phase !== 'hunting' && !S.priority.length) break; }
       await Pacer.ready();
       if (S.phase !== 'hunting' && !S.priority.length) break;
+      if (!isActive() || Idle.stopped) continue;
       const nx = nextTarget();
       if (!nx) break;
       await checkStatus(nx.id, nx.why, nx.phase);
@@ -2350,7 +2365,7 @@ function nextTarget() {
   // First pass: personal and pinned targets before anyone else.
   for (const id of tk) if (!S.status.has(id) && !S.inflight.has(id) && !S.hit.has(id)) return { id, why: 'Pinned or personal, never checked', phase: 'tracked' };
   for (const t of S.scan) if (!S.status.has(t.id) && !S.inflight.has(t.id) && !S.hit.has(t.id)) return { id: t.id, why: 'Initial profile fetch, never checked', phase: 'first' };
-  if (!S.live || document.hidden) return null;
+  if (!S.live || !isActive()) return null;
 
   // Pinned and personal: their own clock and their own 15% slice.
   if (tk.length && trackRoom()) {
@@ -2386,7 +2401,7 @@ function nextTarget() {
 }
 
 // The moment a timer ends (and Fresh is over, for hospital), the confirming check jumps to the
-// front of the queue, ahead of the first pass. It runs in a background tab too, but not with live checks off.
+// front of the queue, ahead of the first pass. In a background tab it only queues: the call waits until the tab shows again.
 const confirmAt = st => st.state === 'Hospital' ? st.until * 1000 + FRESH_MS : st.until * 1000;
 function queueConfirms() {
   if (!S.live || S.phase !== 'hunting' || Idle.stopped) return;
@@ -3361,7 +3376,8 @@ function renderSteps() {
   const left = m.length - checked, ratio = m.length ? checked / m.length : 1;
   const tally = `${fmtInt(checked)} of ${fmtInt(m.length)} checked, ${fmtInt(ready)} ready`;
   let state, text;
-  if (Idle.stopped) { state = 'pending'; text = 'stopped, no activity for 30 minutes, ' + tally; }
+  if (Idle.stopped) { state = 'pending'; text = 'stopped, no activity for 20 minutes, ' + tally; }
+  else if (!isActive() && S.phase === 'hunting') { state = 'pending'; text = 'Paused: this tab is in the background. ' + tally; }
   else if (S.phase === 'paused') { state = 'pending'; text = 'paused, ' + tally; }
   else if (S.phase === 'stopped') { state = 'pending'; text = 'stopped, ' + tally; }
   else if (left) {
@@ -3372,8 +3388,7 @@ function renderSteps() {
   } else if (S.live) {
     state = 'live';
     const due = planNext(400).filter(x => x.due <= Date.now()).length;
-    text = document.hidden ? `all ${fmtInt(m.length)} checked, ${fmtInt(ready)} ready, re-checks paused in the background`
-      : `all ${fmtInt(m.length)} checked, ${fmtInt(ready)} ready, ${due ? `${fmtInt(due)} re-checks due` : 'quiet until a timer ends or a re-check is due'}`;
+    text = `all ${fmtInt(m.length)} checked, ${fmtInt(ready)} ready, ${due ? `${fmtInt(due)} re-checks due` : 'quiet until a timer ends or a re-check is due'}`;
   } else { state = 'done'; text = `all ${fmtInt(m.length)} checked, ${fmtInt(ready)} ready`; }
   if (Pacer.hold > Date.now()) text = "waiting out Torn's rate limit, " + text;
   if (KeyGuard.blockedUntil() > Date.now()) text = `IP blocked by Torn, nothing sent for ${fmtLeft((KeyGuard.blockedUntil() - Date.now()) / 1000)}, ` + text;
@@ -3578,14 +3593,15 @@ function setSort(v) {
  * ------------------------------------------------------------------ */
 const Alerts = {
   sound: store.get('sound', true) !== false,
-  ctx: null, lastSound: 0, done: new Set(),
+  ctx: null, lastSound: 0, done: new Set(), since: 0,   // since: when the tab last came back, in seconds. Timers that ended before it never sound.
   // Browsers only allow audio after a click on the page, so the audio engine starts on the first one.
   unlock() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
   },
   beep(kind) {
-    if (!this.sound || !this.ctx || Date.now() - this.lastSound < 2000) return;
+    // No sound from a background tab, ever. A missed sound is not played later.
+    if (!isActive() || !this.sound || !this.ctx || Date.now() - this.lastSound < 2000) return;
     this.lastSound = Date.now();
     // Fresh: two quick rising notes. Pinned and personal: three softer, lower notes, so you know which one it is without looking.
     const pin = kind === 'pin';
@@ -3616,13 +3632,14 @@ const Alerts = {
   eligible(t) { return t && !S.hit.has(t.id) && inPlay(t); },
   // Called every second: catches the moment a hospital timer runs out.
   scan() {
-    if (S.phase !== 'hunting' && S.phase !== 'paused') return;
+    if (S.phase !== 'hunting' || Idle.stopped || !isActive()) return;
     const ns = nowS(), mine = new Set([...S.pins.keys(), ...S.mine.keys()]);
     // Pinned and personal get their own sound, the moment a hospital or jail timer runs out. Travel has no timer:
     // that alert comes from the check that finds them back in Torn (see checkStatus).
     for (const id of mine) {
       const st = S.status.get(id);
       if (!st || S.hit.has(id) || isProt(st)) continue;
+      if (st.until < this.since) continue;
       if (isFresh(st) && ns - st.until < 3) this.fire('pin', personOf(id), 'is out of hospital');
       else if (st.state === 'Jail' && st.until && st.until <= ns && ns - st.until < 3) this.fire('pin', personOf(id), 'is out of jail');
     }
@@ -3631,26 +3648,29 @@ const Alerts = {
     for (const t of S.scan) {
       if (mine.has(t.id)) continue;
       const st = S.status.get(t.id);
-      if (isFresh(st) && this.eligible(t) && ns - st.until < 3) this.fire('fresh', t);
+      if (isFresh(st) && this.eligible(t) && ns - st.until < 3 && st.until >= this.since) this.fire('fresh', t);
     }
   },
 };
 
 /* ------------------------------------------------------------------ *
  *  Inactivity stop. Nobody clicked, typed, scrolled or touched for
- *  30 minutes: every call stops, timers keep counting. The first pass
- *  is exempt, since you pressed Start to get the whole list.
+ *  20 minutes: every call and every sound stops, timers keep counting.
+ *  No exemptions, and no setting turns it off. Time with the tab in
+ *  the background counts too.
  * ------------------------------------------------------------------ */
 const Idle = {
-  last: Date.now(), stopped: false, never: store.get('noidle', false) === true,
+  last: Date.now(), stopped: false,
   touch() { this.last = Date.now(); },
   firstPassLeft() { return S.scan.some(t => !S.status.has(t.id) && !S.hit.has(t.id)); },
   check() {
-    if (this.stopped || this.never || S.phase !== 'hunting') return;
-    if (Date.now() - this.last < IDLE_STOP || this.firstPassLeft()) return;
+    if (this.stopped || (S.phase !== 'hunting' && S.phase !== 'list')) return;
+    if (Date.now() - this.last < IDLE_STOP) return;
     this.stopped = true;
-    S.phase = 'paused';
+    // The board sweep keeps its place and waits at the pacer. The status loop goes to paused.
+    if (S.phase === 'hunting') S.phase = 'paused';
     this.paint();
+    dirty();
   },
   clear() { this.stopped = false; this.touch(); this.paint(); },
   resume() {
@@ -3658,10 +3678,8 @@ const Idle = {
     if (S.phase === 'paused' || S.phase === 'stopped') { S.phase = 'hunting'; say(''); pump(); }
     render();
   },
-  setNever(on) { this.never = on; store.set('noidle', on); if (on && this.stopped) this.resume(); this.paint(); },
   paint() {
     $('idleBox').hidden = !this.stopped;
-    $('noIdle').checked = this.never;
   },
 };
 
@@ -3781,7 +3799,7 @@ const Dev = {
       ['mine', 'Personal targets', `${fmtInt(S.mine.size)} players you tagged`, ['mine']],
       ['ledger', 'Gains', (g => g.n ? `${fmtInt(g.n)} hits worth ${fmtMoney(g.v)} on ${fmtInt(g.people)} targets. Clearing takes two presses.` : 'No hits marked yet')(gainsTotal()), ['ledger']],
       ['search', 'Search and filters', 'Your last search, filters and sort', ['spec', 'filters', 'sort']],
-      ['settings', 'Settings', 'Pace, live checks, Learn mode, columns and their widths, devmode, sound, inactivity stop, poop threshold, hidden and pinned sections', ['pace', 'live', 'learn', 'cols', 'colw', 'dev', 'sound', 'remember', 'noidle', 'poop', 'sechide', 'secboard']],
+      ['settings', 'Settings', 'Pace, live checks, Learn mode, columns and their widths, devmode, sound, poop threshold, hidden and pinned sections', ['pace', 'live', 'learn', 'cols', 'colw', 'dev', 'sound', 'remember', 'poop', 'sechide', 'secboard']],
       ['pacer', 'Rate limit log', 'When your recent Torn calls went out, shared by every tab. Not clearable: it keeps you under Torn\'s cap.', ['pacer']],
       ['deadkeys', 'Refused keys', `${fmtInt(KeyGuard.dead().length)} keys Torn refused, kept as fingerprints, never the keys. The tool won't send them again. Clear only if one of them works again (unpaused, back from inactivity).`, ['deadkeys']],
       ['ipblock', 'IP block cooldown', KeyGuard.blockedUntil() > Date.now() ? `Active: nothing goes to Torn for ${fmtLeft((KeyGuard.blockedUntil() - Date.now()) / 1000)}. Not clearable.` : 'None. Not clearable: it protects your IP after Torn blocks it.', ['ipblock']],
@@ -3805,7 +3823,7 @@ const Dev = {
     }
     if (id === 'deadkeys') store.del('deadkeys');
     if (id === 'search') ['spec', 'filters', 'sort'].forEach(k => store.del(k));
-    if (id === 'settings') { ['pace', 'live', 'learn', 'cols', 'colw', 'dev', 'sound', 'remember', 'noidle', 'poop', 'sechide', 'secboard'].forEach(k => store.del(k)); Idle.never = false; Idle.paint(); Cols.reset(); Sec.hidden.clear(); Sec.order = []; }
+    if (id === 'settings') { ['pace', 'live', 'learn', 'cols', 'colw', 'dev', 'sound', 'remember', 'poop', 'sechide', 'secboard'].forEach(k => store.del(k)); Cols.reset(); Sec.hidden.clear(); Sec.order = []; }
     render(); this.storage();
   },
   wipe() {
@@ -3894,9 +3912,9 @@ const Insp = {
     if (this.paused) { this.missed++; this.newNote(); return; }
     if (!this.passes(e)) return;
     const stick = this.atBottom(), list = $('inspList'), prev = this.lastShown;
-    if (list.firstElementChild && !list.firstElementChild.classList.contains('psec')) list.innerHTML = '';
+    if (list.firstElementChild && list.firstElementChild.classList.contains('lempty')) list.innerHTML = '';
     let sec = list.lastElementChild;
-    if (!sec || !prev || prev.phase !== e.phase) { sec = this.sec(e); list.append(sec); }
+    if (!sec || !sec.classList.contains('psec') || !prev || prev.phase !== e.phase) { sec = this.sec(e); list.append(sec); }
     sec.append(this.make(e));
     this.cost(sec, e.at);
     this.lastShown = e;
@@ -4018,22 +4036,44 @@ ${e.demo ? '<p class="faint">Demo mode: answered inside your browser. Nothing wa
     const pages = S.lastPages || Math.ceil(S.listCount / PAGE_SIZE) || 0;
     $('lcost').textContent = pages ? `about ${fmtInt(pages)} pages right now` : 'pages depend on the board';
   },
+  // A gray line in the log: no call, just a note of when the engine paused, like the tab going to the background.
+  marks: [],
+  markEl(m) {
+    const p = document.createElement('p');
+    p.className = 'pmark';
+    p.innerHTML = `<time>${new Date(m.at).toLocaleTimeString([], { hour12: false })}</time>${esc(m.text)}`;
+    return p;
+  },
+  marker(text) {
+    const m = { at: Date.now(), text };
+    this.marks.push(m);
+    if (this.marks.length > 50) this.marks.shift();
+    if (!this.isOpen || this.paused) return;
+    const list = $('inspList'), stick = this.atBottom();
+    if (list.firstElementChild && list.firstElementChild.classList.contains('lempty')) list.innerHTML = '';
+    list.append(this.markEl(m));
+    if (stick) this.toBottom();
+  },
   rebuild() {
     const list = $('inspList');
     list.innerHTML = ''; this.els.clear(); this.missed = 0; this.newNote();
     const frag = document.createDocumentFragment();
-    let prev = null, sec = null;
-    // Oldest first, newest at the bottom. A new block opens every time the engine changes job.
+    let prev = null, sec = null, mi = 0;
+    const t0 = CallLog.list.length ? CallLog.list[0].at : 0;
+    while (mi < this.marks.length && this.marks[mi].at < t0) mi++;
+    // Oldest first, newest at the bottom. A new block opens every time the engine changes job, or after a pause marker.
     for (const e of CallLog.list) {
       if (!this.passes(e)) continue;
+      while (mi < this.marks.length && this.marks[mi].at <= e.at) { frag.append(this.markEl(this.marks[mi++])); sec = null; }
       if (!sec || !prev || prev.phase !== e.phase) { sec = this.sec(e); frag.append(sec); }
       sec.append(this.make(e));
       this.cost(sec, e.at);
       prev = e;
     }
+    while (mi < this.marks.length) frag.append(this.markEl(this.marks[mi++]));
     this.lastShown = prev;
     list.append(frag);
-    if (!list.children.length) list.innerHTML = '<p class="faint" style="margin:8px 0">No calls yet. Connect a key or try the demo, then start the hunt.</p>';
+    if (!list.children.length) list.innerHTML = '<p class="faint lempty" style="margin:8px 0">No calls yet. Connect a key or try the demo, then start the hunt.</p>';
     requestAnimationFrame(() => { this.fitTools(); this.toBottom(); });
   },
   newNote() { $('inspNew').textContent = this.paused ? (this.missed ? `${fmtInt(this.missed)} new calls waiting` : 'Stream paused') : ''; },
@@ -4046,7 +4086,8 @@ ${e.demo ? '<p class="faint">Demo mode: answered inside your browser. Nothing wa
   left() {
     const eta = n => fmtLeft(n * Pacer.gap() / 1000);
     if (S.phase === 'idle') return '';
-    if (Idle.stopped) return 'Stopped: no activity for 30 minutes.';
+    if (Idle.stopped) return 'Stopped: no activity for 20 minutes.';
+    if (!isActive()) return 'Paused: this tab is in the background.';
     if (S.phase === 'list') return S.sweepLeft ? `Board: ${fmtInt(S.sweepLeft)} pages left, about ${eta(S.sweepLeft)} at your pace.` : 'Reading the board.';
     const n = S.scan.filter(t => !S.status.has(t.id) && !S.hit.has(t.id)).length;
     if (n) return `Initial profile fetch: ${fmtInt(n)} left, about ${eta(n)} at your pace.`;
@@ -4067,10 +4108,10 @@ ${e.demo ? '<p class="faint">Demo mode: answered inside your browser. Nothing wa
     const plan = planNext(10).map((x, i) => `<li><span class="n">${i + 1}</span><span>${name(x.id)}</span><span class="w">${esc(x.why)}</span><span class="faint">${x.due <= now ? 'due now' : 'in ' + fmtLeft((x.due - now) / 1000)}</span></li>`).join('');
     const pace = S.frozen ? 'All calls are paused from devmode.' : Pacer.hold > now ? `Holding for Torn's rate limit, ${fmtLeft((Pacer.hold - now) / 1000)} left.` : wait > 0 ? `Next free slot in ${(wait / 1000).toFixed(1)}s.` : 'A slot is free right now.';
     $('inspQueue').innerHTML = `
-<p class="learn-only learn-card"><b>How the queue works.</b> Every Torn call waits at one gate, the pacer, so the tool never goes over your pace. The status loop then picks one target at a time: hand-picked checks first, then targets never checked, then whoever has been due a re-check the longest. A target whose timer just ran out jumps to the front, even ahead of the first pass. Okay targets at the top of High value and Easy fights are re-checked every 90 seconds (right now: every ${fmtLeft(hotGap() / 1000)}). Other Okay targets every 10 minutes, 20 once they've been offline an hour, 30 once offline a day. Re-checks never use more than 25% of your pace. Hospital timers get one check when they end, never before. Targets you marked hit get none until then. Travelers every 5 minutes, jail and the rest every 10. Pinned and personal targets run on their own clock, with their own 15% of your pace: Okay every minute, hospital, jail and travel every 5 minutes. After 30 minutes with no click, key press, scroll or touch, every call stops. <button class="link" type="button" data-cx-go="sched">More in the Codex</button></p>
+<p class="learn-only learn-card"><b>How the queue works.</b> Every Torn call waits at one gate, the pacer, so the tool never goes over your pace. The status loop then picks one target at a time: hand-picked checks first, then targets never checked, then whoever has been due a re-check the longest. A target whose timer just ran out jumps to the front, even ahead of the first pass. Okay targets at the top of High value and Easy fights are re-checked every 90 seconds (right now: every ${fmtLeft(hotGap() / 1000)}). Other Okay targets every 10 minutes, 20 once they've been offline an hour, 30 once offline a day. Re-checks never use more than 25% of your pace. Hospital timers get one check when they end, never before. Targets you marked hit get none until then. Travelers every 5 minutes, jail and the rest every 10. Pinned and personal targets run on their own clock, with their own 15% of your pace: Okay every minute, hospital, jail and travel every 5 minutes. Nothing is picked while this tab is in the background. After 20 minutes with no click, key press, scroll or touch, every call and every sound stops. <button class="link" type="button" data-cx-go="sched">More in the Codex</button></p>
 <p class="qhead">The pacer</p><p style="margin:0">${S.demo ? 'Demo pace: no real limit, and nothing leaves your browser.' : `${Pacer.recent()} / ${S.pace} calls used this minute. ${pace}`}</p>
 <p class="qhead">Waiting at the pacer (${Pacer.waiting.size})</p>${gate ? `<ol class="qlist">${gate}</ol>` : '<p class="faint" style="margin:0">Nothing waiting.</p>'}
-<p class="qhead">Status loop, next up</p>${plan ? `<ol class="qlist">${plan}</ol>` : `<p class="faint" style="margin:0">${S.phase === 'hunting' ? (document.hidden ? 'Re-checks pause while the tab is in the background.' : S.live ? 'Nobody is due yet.' : 'Live checks are off.') : 'The status loop is not running.'}</p>`}
+<p class="qhead">Status loop, next up</p>${plan ? `<ol class="qlist">${plan}</ol>` : `<p class="faint" style="margin:0">${S.phase === 'hunting' ? (!isActive() ? 'Paused: this tab is in the background.' : S.live ? 'Nobody is due yet.' : 'Live checks are off.') : 'The status loop is not running.'}</p>`}
 <p class="qhead">FFScouter</p><p style="margin:0">${S.ffState !== 'on' ? 'Off.' : ffBusy ? 'A fair fight batch is running.' : 'Idle. Runs when targets without fair fight show up.'}</p>`;
   },
   catalog() {
@@ -4186,6 +4227,7 @@ ${this.ch('rate', 5, 'Rate limits, and how tabs share them', `Torn counts 100 ca
 <p>The hard part: two tabs. Each tab is its own little program. If both read "59 calls used" at the same moment, both send, and you hit 61. Programmers call that a <b>race condition</b>. The fix has two pieces:</p>
 <ul><li>The call log lives in <code>localStorage</code>, which every tab of this site shares.</li>
 <li>The "check, then claim a slot" step runs inside a browser lock (<code>navigator.locks</code>, the Web Locks API). Only one tab can hold it at a time, so check and claim become one step.</li></ul>
+<p>The pacer is also where Torn's focus rule lives. Before it hands out a slot, it checks two things: is this tab the one showing, and has someone clicked, typed, scrolled or touched in the last 20 minutes? If not, the call waits. A call already on its way when you switch tabs still lands. Nothing new leaves until you're back.</p>
 <p>When Torn says too many requests anyway (error 5, since your other tools count too), everything waits 30 seconds. If Torn blocks your IP (error 8), nothing goes to Torn for 10 minutes, in every tab, because Torn doesn't say how long a block lasts.</p>`)}
 ${this.ch('sched', 6, 'The scheduler', 'a timer is math, not a question. Torn tells you when the hospital stay ends, so the tool never asks again until then.', `
 <p>Every status answer carries <code>status.until</code>: a Unix timestamp for when the timer ends. Your browser counts down to it locally. Zero calls. That's why a target in hospital for 2 hours costs nothing for 2 hours.</p>
@@ -4202,7 +4244,7 @@ ${this.ch('sched', 6, 'The scheduler', 'a timer is math, not a question. Torn te
 <tr><td>Other Okay targets</td><td>10, 20 or 30 minutes, slower the longer they've been offline</td></tr>
 <tr><td>In hospital</td><td>Never while the timer runs. One check 10 seconds after</td></tr></tbody></table>
 <p><b>Why wait 10 seconds after a hospital timer?</b> Other hunters are watching too. Many targets get hit again in those first seconds. The tool shows them as Fresh, then checks once to confirm they're still out.</p>
-<p>Re-checks pause when the tab is in the background (the Page Visibility API tells the page it's hidden), and everything stops after 30 minutes without a click, key press, scroll or touch. A tool that keeps calling while you sleep is spending your limit on nothing.</p>`)}
+<p>Everything pauses when the tab is in the background (the Page Visibility API tells the page it's hidden): no Torn call, no FFScouter call, no sound. And everything stops after 20 minutes without a click, key press, scroll or touch, with no exceptions. A tool that keeps calling while you sleep is spending your limit on nothing.</p>`)}
 ${this.ch('ff', 7, 'Fair fight, the actual math', 'FF 3 does not mean "even". Even is 3.67. Torn just stops showing the number at 3.', `
 <p>Torn squashes your four battle stats into one number, the <b>battle stat score</b> (BSS): the square root of each stat, added up. Then:</p>
 <pre class="cxurl">FF = 1 + 8/3 × (their BSS ÷ your BSS)</pre>
@@ -4294,7 +4336,6 @@ document.addEventListener('pointerdown', e => { if (Note.id && !$('notePop').con
 $('notePop').addEventListener('focusout', e => { if (Note.id && !$('notePop').contains(e.relatedTarget)) Note.close('save'); });
 $('addId').addEventListener('keydown', e => { if (e.key === 'Enter') addById(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-car]'); if (b) Car.step(b.dataset.car, Number(b.dataset.dir)); });
-$('noIdle').addEventListener('change', e => Idle.setNever(e.target.checked));
 Idle.paint();
 Alerts.paint();
 for (const b of document.querySelectorAll('#dev .tab')) b.addEventListener('click', () => Dev.setTab(b.dataset.dtab));
@@ -4419,7 +4460,16 @@ document.addEventListener('click', e => {
 const tbl = $('tbl');
 tbl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') S.hover = true; });
 tbl.addEventListener('pointerleave', () => { S.hover = false; dirty(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.phase === 'hunting') pump(); dirty(); });
+// Focus gate: going to the background pauses everything, coming back runs whatever came due, confirm checks first.
+document.addEventListener('visibilitychange', () => {
+  if (isActive()) {
+    Alerts.since = nowS();
+    Idle.check();
+    queueConfirms();
+    if (S.phase === 'hunting' && !Idle.stopped) pump();
+  } else if (S.phase !== 'idle') Insp.marker('Paused, tab in background');
+  dirty();
+});
 
 // Tell the Webflow page how tall we are, so the iframe can fit the content with no inner scrollbar.
 if (window.parent !== window) {
@@ -4541,6 +4591,7 @@ const Demo = (() => {
  * ------------------------------------------------------------------ */
 (function boot() {
   store.del('notify');   // browser notifications are gone; drop the old setting
+  store.del('noidle');   // "Never stop for inactivity" is gone; drop the old setting
   const sp = store.get('spec', null);
   if (sp) { $('specLevel').value = sp.lvl || ''; $('specReward').value = sp.reward || ''; $('specFF').value = sp.ff || ''; }
   { const n = Number(String(sp?.ff ?? '').replace(',', '.')); S.ffScore = Number.isFinite(n) && n >= 1 ? n : 0; }
