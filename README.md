@@ -10,7 +10,7 @@ A freebie by [The Great Stag](https://www.thegreatstag.com). Open source, so any
 2. **Your filters.** The board shows unfiltered while it loads, then snaps to the search limits (max level, min reward, Fair Fight Score as the fair fight cap). Everything stays editable on the board, plus name, level range and minimum account age.
 3. **Fair fight.** One FFScouter call per 205 targets (`/api/v1/get-stats`). Optional, and only runs if you give it the key you registered on ffscouter.com. It scouts every target your search allows, past the fair fight cap too, so the strips and the check order can see both sides of your score. Rows FFScouter has no estimate for get a gray background.
 4. **Live status.** One `GET /v2/user/{id}/profile` per target. With fair fight and a score, the first pass goes: your band first (within 1.5 of your score, either side), then everyone under it, then everyone over it, biggest bounty first in each. Targets with no fair fight go last. Without a score, it follows the board's sort. Timers (hospital, jail, protection, bounty expiry) count down locally from the last call. Every status check carries a `timestamp` parameter, so Torn's 30-second service cache never hands back an old answer. Re-checks are covered in **Smart re-checks** below.
-5. **Fresh.** Fresh isn't a status of its own. It's how the first 10 seconds of Okay look once a hospital timer runs out. After those 10 seconds the target gets one check, since someone may have hit them in the window. That check jumps to the front of the queue, ahead of the first pass, and runs in a background tab too (not with live checks off). Until it lands, they show as **Okay** with a small "confirming" dot. Same for jail, without the 10 seconds.
+5. **Fresh.** Fresh isn't a status of its own. It's how the first 10 seconds of Okay look once a hospital timer runs out. After those 10 seconds the target gets one check, since someone may have hit them in the window. That check jumps to the front of the queue, ahead of the first pass. It runs only while the tab is showing (and not with live checks off): if the timer ends while you're on another tab, the check waits and runs first when you come back. Until it lands, they show as **Okay** with a small "confirming" dot. Same for jail, without the 10 seconds.
 6. **High value.** Every Okay target worth **$250k or more**, within 1.5 of your **Fair Fight Score**, either side, biggest bounty first. Below $250k, selling the loot pays as well, so those stay out. Each card gets the value colors (see below). Needs an FFScouter key and a score.
 7. **Easy fights.** Every Okay target, closest to your **Fair Fight Score** first, on either side of it. At the same distance, the one under your score wins, then the bigger bounty. Both strips look past the board's fair fight filter on purpose. With an FFScouter key, targets FFScouter has no estimate for stay out. Without one, Easy fights is simply the highest bounties you can hit.
 8. **Fresh out of the hospital.** Everyone who turned Fresh in the last 5 minutes, newest first: the strip that tells you what the Fresh sound was about. They stay the full 5 minutes with their latest status, even back in hospital. It shows up when the other strips do, and once it's there it stays on screen even when empty, so the layout never jumps.
@@ -122,7 +122,7 @@ Each row links to the target's profile and attack page. Nothing is automated on 
 ## Hospitalized, hits and gains
 
 1. Open **Attack** on a target. A **Hospitalized** button appears.
-2. Press it once they're in hospital, whether you put them there or someone beat you to it. The tool checks them once, about 5 seconds later, to pick up the real hospital timer. Then they follow the normal flow: Available soon, Fresh, Okay.
+2. Press it once they're in hospital, whether you put them there or someone beat you to it. The tool checks them once, about 5 seconds later, to pick up the real hospital timer. If you switch tabs before then, that check waits until you come back. Then they follow the normal flow: Available soon, Fresh, Okay.
 3. For one minute, the button asks **Was it you?**
    - **No**, or no answer: nothing is counted.
    - **Yes**: a hit goes in your gains. For one minute it turns into **Undo**, in case you misclicked. After that minute they're hidden everywhere, with a "Just hit" tag, and get **no status checks** until the hospital timer from your hit ends. Then they're back everywhere with a "Hit" tag.
@@ -148,7 +148,7 @@ Highest or lowest value, Okay first, lowest or highest level, lowest or highest 
 
 **Inspect calls** (next to the pace line, or "Watch every API call live" under the key) opens a live view of every call the tool makes. For everyone, not only devmode: transparency is the point.
 
-- **Live log.** Oldest at the top, newest at the bottom; the view follows new calls while you're at the bottom. Columns: time, service, request, call, **Status** (what state the target was in, for Target profile calls; `n/a` for calls about no single target), response code, time taken, size. Calls are grouped in colored blocks, one per job the engine was doing, each with a header that says what the job is: Connect (gray), Board sweep (gold), Fair fight (blue, FFScouter), Initial profile fetch (green: first status and timers for each target), Re-checks (teal), Timer ended, confirming (orange), Manual checks (purple), Refresh list (pink). The response code is colored too: green when it worked, red when Torn or FFScouter refused (with Torn's error code), orange when no answer came back, gray while waiting. Each call expands to the full request (URL, headers), the full JSON answer, timing, size, and why the engine made it right then ("Initial profile fetch, never checked", "Fresh is over, confirming Okay", "Board page 12 of 69"...). Filter by service or call type, pause the stream, clear, export as JSON.
+- **Live log.** Oldest at the top, newest at the bottom; the view follows new calls while you're at the bottom. Columns: time, service, request, call, **Status** (what state the target was in, for Target profile calls; `n/a` for calls about no single target), response code, time taken, size. Calls are grouped in colored blocks, one per job the engine was doing, each with a header that says what the job is: Connect (gray), Board sweep (gold), Fair fight (blue, FFScouter), Initial profile fetch (green: first status and timers for each target), Re-checks (teal), Timer ended, confirming (orange), Manual checks (purple), Refresh list (pink). The response code is colored too: green when it worked, red when Torn or FFScouter refused (with Torn's error code), orange when no answer came back, gray while waiting. Each call expands to the full request (URL, headers), the full JSON answer, timing, size, and why the engine made it right then ("Initial profile fetch, never checked", "Fresh is over, confirming Okay", "Board page 12 of 69"...). Filter by service or call type, pause the stream, clear, export as JSON. Each time the tab goes to the background, a gray **Paused, tab in background** line marks the spot in the log.
 - **Queue.** What's waiting at the pacer, and the next 10 status checks with their reason and when they're due.
 - **Calls left.** The summary line says how many calls the first pass still needs and how long that takes at your pace. Once it's done: how many re-checks are due now.
 - **Every call explained.** The catalog of all six calls: service, endpoint, when it runs, what it's for, the fields the tool reads, and how many ran this session.
@@ -172,7 +172,7 @@ Google Fonts loads the two typefaces. That's a font file, not an API call. Nothi
 
 The **Devmode** button in the header opens a panel for the engine's internals. The choice is remembered.
 
-- **Engine.** First, **Pace and live checks**: the Torn calls per minute slider (20 to 90, default 60), **Keep checking while this page is open**, and what that means. The read-only pace line and **Inspect calls** stay visible to everyone under the progress bar. Then run each part on its own: refetch the board (every page, forced), re-check every match, re-check stale only (older than 2, 5, 10 or 30 minutes), pause or resume the status loop, clear the hand-picked queue, refetch fair fight, freeze all calls, start over. Each shows its live cost in calls, and the time at your pace, before you press. Plus **Never stop for inactivity**, remembered on the device: the tool then keeps calling at your pace for as long as the tab is open. Leave it off unless you're testing.
+- **Engine.** First, **Pace and live checks**: the Torn calls per minute slider (20 to 90, default 60), **Live checks (only while this tab is showing)**, and what that means. The read-only pace line and **Inspect calls** stay visible to everyone under the progress bar. Then run each part on its own: refetch the board (every page, forced), re-check every match, re-check stale only (older than 2, 5, 10 or 30 minutes), pause or resume the status loop, clear the hand-picked queue, refetch fair fight, freeze all calls, start over. Each shows its live cost in calls, and the time at your pace, before you press. No devmode setting can keep the tool running in a background tab or past the inactivity stop.
 - **Board.** Sliders for max level, max fair fight, and a value range (from / up to, on a log scale from $1k to $1b). They filter the board you already have and cost no calls. The **poop threshold** ($10k by default, remembered on the device). Column toggles for every column, plus an Account age column that's off by default.
 - **Storage.** Everything the tool keeps in your browser (pins and personal targets included), with its size and a Clear button. Keys are never shown. Clearing Gains takes two presses. "Wipe everything" takes two presses, disconnects, and erases the gains too. The rate-limit log can't be cleared, because it keeps you under Torn's cap.
 
@@ -180,9 +180,11 @@ The **Devmode** button in the header opens a panel for the engine's internals. T
 
 - **Sound** when a matching target turns Fresh (a board match, or anyone in your band): two rising notes. Not while Fresh out of the hospital is hidden. The target shows up there.
 - **Pinned sound** for pinned and personal targets: three lower notes, when a hospital or jail timer runs out. Flights have no timer in the API, so for travelers it plays when a check finds them back in Torn.
+- Sounds play only while this tab is showing. In a background tab, nothing plays, and a missed sound is never played later. The target still shows in Fresh out of the hospital, silently.
+- No sounds after the inactivity stop, or while the hunt is paused.
 - At most one sound every 2 seconds. The **Sound** button in the header turns them all off.
 - Hit-tagged and protected targets never alert.
-- No browser notifications.
+- No browser notifications, no tab title or favicon changes, no focus stealing. Nothing reaches outside the tab.
 
 ## New player protection
 
@@ -209,7 +211,7 @@ The key you registered on FFScouter is a Custom key built from FFScouter's own l
 
 ## Demo mode
 
-Add `?demo` to the URL, or press **Try the demo**. Made-up players and bounties, statuses that move, new accounts under protection, no API calls. Good for the project page and for testing.
+Add `?demo` to the URL, or press **Try the demo**. Made-up players and bounties, statuses that move, new accounts under protection, no API calls. Good for the project page and for testing. The demo follows the same rules as the real thing: its fake checks and its sounds pause in a background tab, and it stops after 20 minutes with no input.
 
 ## Limits worth knowing
 
@@ -217,8 +219,8 @@ Add `?demo` to the URL, or press **Try the demo**. Made-up players and bounties,
 - The pace is a hard cap on any rolling minute, shared by every open tab of the tool and kept across reloads. The tool can't see calls from your other Torn tools, so leave them room.
 - A status check is one call per target. Checking 200 targets takes about 3 to 4 minutes at 60 per minute. With fair fight and a score, the first pass also covers targets above your score, so it's longer. Narrow filters go faster.
 - Re-checks never use more than 25% of your pace in any minute (see Smart re-checks). Confirm checks, Refresh list and Check now skip the line.
-- Re-checks pause while the tab is in the background. The first pass and confirm checks keep going.
-- **Inactivity stop.** After 30 minutes with no click, key press, scroll or touch, every call stops and a banner says so. Timers keep counting. Press Resume to carry on. The first pass is exempt: you pressed Start to get the whole list. Mouse movement doesn't count, since a bumped mouse isn't someone using the tool.
+- **Background tab.** Everything pauses while the tab is in the background (another tab in front, or the window minimized): the board sweep, the first pass, confirm checks, re-checks, hand-picked checks, Check now, Refresh list, FFScouter and sounds. A call already on its way still lands. Back on the tab, whatever came due runs once, confirm checks first. A tab that's showing keeps working even when another window has focus. Embedded on thegreatstag.com, it follows that page's tab: clicking around the tool on the page doesn't pause it, switching tabs does.
+- **Inactivity stop.** After 20 minutes with no click, key press, scroll or touch, every call and every sound stops and a banner says so, with no exceptions (the first pass and the board sweep stop too). Time spent on another tab counts. Timers keep counting. Press Resume to carry on. Mouse movement doesn't count, since a bumped mouse isn't someone using the tool. No setting turns it off.
 - If Torn answers "too many requests", everything waits 30 seconds, then carries on.
 - Torn warns that repeated requests with invalid keys can get an IP banned for a while. So a key Torn refuses (wrong key, owner in federal jail, inactive, paused) is never sent again: it's dropped from storage, and only a fingerprint is kept so the tool recognises it. A saved key that was refused is not sent on the next visit either. Paste a different key to carry on. If a paused or inactive key works again, clear "Refused keys" in devmode Storage.
 - If Torn blocks your IP (error 8), nothing goes to Torn for 10 minutes, in every tab. Torn doesn't say how long a block lasts, so the tool waits on the safe side.
@@ -229,10 +231,41 @@ Add `?demo` to the URL, or press **Try the demo**. Made-up players and bounties,
 | | |
 | --- | --- |
 | Data storage | Only in the visitor's browser. Nothing on a server. |
-| Data sharing | Nobody. The Torn key goes only to api.torn.com, in a header. The FFScouter key, if one is added, goes only to ffscouter.com. |
-| Purpose of use | Finding bounty targets and showing their live status. |
+| Data sharing | Nobody else. The Torn key goes only to api.torn.com, in a header. The FFScouter key, if one is added, goes to FFScouter, which uses it as its own terms describe ([terms](https://ffscouter.com), [privacy policy](https://ffscouter.com/privacy)). |
+| Purpose of use | Finding bounty targets and showing their live status, only while this tab is showing. |
 | Key storage and sharing | Local storage, only if "Remember on this device" is ticked. Never sent to The Great Stag. Disconnect wipes it. |
 | Key access level | Public Only. |
+
+The same table is shown in full above the key fields on the page, never folded away.
+
+## Torn rules
+
+How the tool meets Torn's scripting rules and API terms.
+
+| Rule | How the tool meets it |
+| --- | --- |
+| API only | Every request goes to api.torn.com or ffscouter.com. Nothing reads or scrapes torn.com pages. The Attack button is a plain link. |
+| Showing tab only | Every Torn and FFScouter call waits at one gate that opens only while this tab is showing. |
+| No alerts from a background tab | Sounds play only while the tab is showing, and missed sounds are never replayed. No notifications, no tab title or favicon changes. |
+| 20 minute stop | No click, key press, scroll or touch for 20 minutes: every call and every sound stops. No exemptions, no setting to turn it off. |
+| ToS table | Torn's five rows, always visible above the key fields. FFScouter's terms and privacy policy are linked next to its key field. |
+| Invalid keys dropped | A key Torn refuses is never sent again. An IP block (error 8) stops every call for 10 minutes. |
+| Rate cap | 60 calls a minute by default, 90 at most, shared across every tab of the tool, with a 30 second wait on error 5. |
+
+## Changelog
+
+### Torn compliance update (December 2026)
+
+- The tool now works only while its tab is the one showing. In a background tab, no Torn call, no FFScouter call and no sound. That covers the board sweep, the first pass, confirm checks, re-checks, hand-picked checks, Check now, Refresh list and the check after Hospitalized.
+- Back on the tab, whatever came due runs once, confirm checks first. A missed sound is not played later.
+- The pace line says "Paused: this tab is in the background", and the API inspector logs a gray marker each time the tab is hidden.
+- The inactivity stop is now 20 minutes (was 30), with no exceptions: the first pass and the board sweep stop too, and so do sounds.
+- Devmode "Never stop for inactivity" is gone, and its old saved setting is deleted on load.
+- "Keep checking while this page is open" is renamed "Live checks (only while this tab is showing)".
+- The demo follows the same rules.
+- The "How your key is used" table is always visible above the key fields, using Torn's five row labels.
+- The FFScouter key field links FFScouter's terms and privacy policy.
+- Docs, Codex, inspector and in-app text updated to match.
 
 ## License
 
