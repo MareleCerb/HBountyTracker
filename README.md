@@ -1,5 +1,7 @@
 # HBountyTracker
 
+**Version 1.0.0** | Live at [thegreatstag.com/projects/hbountytracker](https://www.thegreatstag.com/projects/hbountytracker)
+
 Finds Torn bounty targets you can hit right now. One static page, no build step, no server. Everything runs in the visitor's browser on their own API key.
 
 A freebie by [The Great Stag](https://www.thegreatstag.com). Open source, so anyone can check exactly what happens to their key.
@@ -166,7 +168,7 @@ Keys are always masked (`••••••••••••3fA9`), in the log 
 | FFScouter | `GET /api/v1/check-key` | Connect, only with an FFScouter key | Is the key registered? |
 | FFScouter | `GET /api/v1/get-stats` | After the board, Refetch fair fight | Fair fight for up to 205 targets |
 
-Google Fonts loads the two typefaces. That's a font file, not an API call. Nothing goes to The Great Stag, and there's no analytics.
+The two typefaces are served from this site (`fonts/`), so nothing goes to Google or any other font host. Nothing goes to The Great Stag, and there's no analytics.
 
 ## Devmode
 
@@ -198,7 +200,7 @@ The API doesn't say who is in a faction war, so a protected player who is fighti
 
 A dedicated **Public Only** key. That's all the tool needs: `/key/info`, `/user/profile`, `/user/{id}/profile` and `/torn/bounties` are all public.
 
-Connect calls `GET /v2/key/info` first. It answers for any key, so the page can name the key type and stop a key that can't do the job before anything else runs. A Custom key would need **User → Profile** and **Torn → Bounties**.
+Connect calls `GET /v2/key/info` first. It answers for any key, so the page can name the key type and stop a key that can't do the job before anything else runs. A Custom key would need **User → Profile** and **Torn → Bounties**. A Minimal, Limited or Full key works too, but the page warns you after Connect: a Public Only key is safer, since this tool never needs more.
 
 The key you registered on FFScouter is a Custom key built from FFScouter's own list (battle stats, attacks, profile and so on). Torn → Bounties isn't on it, so Torn refuses the bounty board with "access level too low". It belongs in the FFScouter field, with a Public Only key in the Torn field.
 
@@ -207,7 +209,8 @@ The key you registered on FFScouter is a Custom key built from FFScouter's own l
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole app: markup, styles, script. |
-| `_headers` | Cloudflare Pages security headers (CSP, framing, referrer). |
+| `_headers` | Cloudflare security headers (CSP, framing, referrer), plus long caching for the fonts. |
+| `fonts/` | The two typefaces (Atkinson Hyperlegible Next, Big Shoulders Display), served from this site. SIL Open Font License, copies included. |
 
 ## Demo mode
 
@@ -228,13 +231,14 @@ Add `?demo` to the URL, or press **Try the demo**. Made-up players and bounties,
 
 ## Privacy (Torn API terms)
 
-| | |
+| Field | Value |
 | --- | --- |
-| Data storage | Only in the visitor's browser. Nothing on a server. |
-| Data sharing | Nobody else. The Torn key goes only to api.torn.com, in a header. The FFScouter key, if one is added, goes to FFScouter, which uses it as its own terms describe ([terms](https://ffscouter.com), [privacy policy](https://ffscouter.com/privacy)). |
-| Purpose of use | Finding bounty targets and showing their live status, only while this tab is showing. |
-| Key storage and sharing | Local storage, only if "Remember on this device" is ticked. Never sent to The Great Stag. Disconnect wipes it. |
-| Key access level | Public Only. |
+| Data Storage | **Only locally.** In the visitor's browser. Nothing on a server. |
+| Data Sharing | **Nobody.** The Torn key goes only to api.torn.com, in a header. |
+| Purpose of Use | **Public community tools.** Finding bounty targets and showing their live status, only while this tab is showing. |
+| Key Storage & Sharing | **Not stored or shared.** Saved in the browser's local storage only if "Remember on this device" is ticked. Never sent to The Great Stag. Disconnect wipes it. |
+| Key Access Level | **Public.** A Public Only key is all the tool needs. |
+| Outside services | **FFScouter (ffscouter.com), opt-in.** Only with an FFScouter key: that key and the target IDs go to FFScouter for fair fight estimates ([terms](https://ffscouter.com), [privacy policy](https://ffscouter.com/privacy)). Nothing else: the fonts are served from this site. |
 
 The same table is shown in full above the key fields on the page, never folded away.
 
@@ -248,11 +252,20 @@ How the tool meets Torn's scripting rules and API terms.
 | Showing tab only | Every Torn and FFScouter call waits at one gate that opens only while this tab is showing. |
 | No alerts from a background tab | Sounds play only while the tab is showing, and missed sounds are never replayed. No notifications, no tab title or favicon changes. |
 | 20 minute stop | No click, key press, scroll or touch for 20 minutes: every call and every sound stops. No exemptions, no setting to turn it off. |
-| ToS table | Torn's five rows, always visible above the key fields. FFScouter's terms and privacy policy are linked next to its key field. |
+| ToS table | Torn's five rows with Torn's own values, plus an Outside services row, always visible above the key fields. FFScouter's terms and privacy policy are linked there and next to its key field. |
+| Key level | Public Only is all it needs. A stronger key gets a warning after Connect. |
+| No outside fonts | The fonts are served from this site. The only outside service is FFScouter, and only if you add its key. |
 | Invalid keys dropped | A key Torn refuses is never sent again. An IP block (error 8) stops every call for 10 minutes. |
 | Rate cap | 60 calls a minute by default, 90 at most, shared across every tab of the tool, with a 30 second wait on error 5. |
 
 ## Changelog
+
+### v1.0.0 (December 2026)
+
+- First numbered version, tagged `v1.0.0` in git, so a staff review can point at this exact code.
+- The ToS table uses Torn's own values (Only locally, Nobody, Public community tools, Not stored or shared, Public), with the explanation after each one. New row: Outside services.
+- Fonts are served from this site. Google Fonts is gone, and the security policy no longer allows it.
+- A Minimal, Limited or Full key gets a warning after Connect: a Public Only key is safer.
 
 ### Torn compliance update (December 2026)
 
