@@ -1,0 +1,8 @@
+// Cloudflare Workers settings. The site is static: index.html plus _headers, served as-is.
+{
+  "name": "hbountytracker",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  // Branch previews (Worker Previews) need this block. Empty is fine: previews use the same files.
+  "previews": {}
+}
